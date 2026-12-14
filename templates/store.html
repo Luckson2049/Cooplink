@@ -36,19 +36,20 @@
       <nav class="sidebar-menu">
         <p class="menu-label">Administrative Dashboards</p>
         <a href="overview.html" class="menu-item active"> Overview Hub</a>
-        <a href="{{ url_for('user_management') }}" class="menu-item"> User Management</a>
-        <a href="{{ url_for('access') }}" class="menu-item"> Access Control</a>
-        <a href="{{ url_for('resources') }}" class="menu-item"> Resource Management</a>
+        <a href="{{ url_for('store_features.user_management') }}" class="menu-item"> User Management</a>
+        <a href="{{ url_for('store_features.access') }}" class="menu-item"> Access Control</a>
+        <a href="{{ url_for('store_features.resources') }}" class="menu-item"> Resource Management</a>
 
         <p class="menu-label">Boutique Operations</p>
-        <a href="{{ url_for('inventory') }}" class="menu-item"> Inventory & Stock</a>
-        <a href="{{ url_for('order_management') }}" class="menu-item"> Order Management</a>
-        <a href="{{ url_for('sales') }}" class="menu-item"> Sales & Receipts</a>
-        <a href="{{ url_for('records') }}" class="menu-item"> Customer Records</a>
-        <a href="{{ url_for('reports') }}" class="menu-item"> Basic Reports</a>
+        <a href="{{ url_for('store_dash.inventory') }}" class="menu-item"> Inventory & Stock</a>
+        <a href="{{ url_for('store_features.order_management') }}" class="menu-item"> Order Management</a>
+        <a href="{{ url_for('store_features.sales') }}" class="menu-item"> Sales & Receipts</a>
+        <a href="{{ url_for('store_features.records') }}" class="menu-item"> Customer Records</a>
+        <a href="{{ url_for('store_features.reports') }}" class="menu-item"> Basic Reports</a>
         <!-- Store Catalog Button -->
       <div class="store-button">
-        <a href="{{ url_for('store_site') }}" class="store-btn-link">Catalog</a>
+        <a href="{{ url_for('store_features.catalog') }}" class="store-btn-link">Catalog</a>
+        <a href="{{ url_for('auth.logout') }}" class="logout">Logout</a>
       </div>
       </nav>
       
@@ -194,7 +195,7 @@
             </div>
           </div>
         </section>
-        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+        
 </main>
 
 </div>

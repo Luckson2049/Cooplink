@@ -32,6 +32,7 @@
        {% for products in products %}
       <div class="product-card">
 
+
         {% if products.image %}
         <img src="{{ url_for('static', filename='uploads/' + products.image) }}" alt="{{ products.name }}" width="60">
         {% endif %}
@@ -42,7 +43,7 @@
           <p>price: k{{ products.price }}</p>
           <p>stock: {{ products.stock }}</p>
           <p>branch: {{ products.branch }}</p>
-          <a href="{{ url_for('buy_product', id=products.id) }}">
+          <a href="{{ url_for('store_dash.buy_product', id=products.id) }}">
     <button>Buy Now</button>
 </a>
         </div>
@@ -70,7 +71,7 @@
       </div>
 
       <div>
-        <button class="login"><a  href="{{ url_for('log_in') }}">Log in</a></button>
+        <button class="login"><a  href="{{ url_for('auth.log_in') }}">Log in</a></button>
         <h3>Contact</h3>
         <p>Email: <a href="mailto:support@store.com">support@store.com</a></p>
         <p>Phone: +260 123 456 789</p>

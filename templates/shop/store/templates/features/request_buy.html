@@ -9,9 +9,14 @@
 
 <body>
 
-<form method="POST">
 
-<h2>{{ product.name }}</h2>
+  <div class="topspace"><h1>PLACE YOUR ORDER</h1>
+  <p>Complete the details below to place your order</p>
+  </div>
+
+<form method="POST" action="{{ url_for('store_features.successfull_order', id=product.id) }}">
+
+  <h2>{{ product.name }}</h2>
 
 {% if product.image %}
 <img src="{{ url_for('static', filename='uploads/' + product.image) }}" width="300">
@@ -20,27 +25,24 @@
 <p>Price: K{{ product.price }}</p>
 <p>Available Stock: {{ product.stock }}</p>
 
+<div class="form-group">
+    <input  type="number" placeholder="Quantity" name="quantity" min="1" max="{{ product.stock }}" required>
+    <input type="text" placeholder="Phone Number" name="phone_number" required>
+    <select class="size_select" name="size" required>
+        <option value="">Select size</option>
+        <option value="S">Small</option>
+        <option value="M">Medium</option>
+        <option value="L">Large</option>
+    </select>
+</div>
 
-    <label>Quantity:</label>
-    <input type="number" name="quantity" min="1" max="{{ product.stock }}" required>
+<div class="note">
+  <p>Note: Payment will be confirmed by the store.</p>
+</div>
 
-   
+    <button type="submit">Place Order</button>
+    </form>
 
-    <label>Phone Number:</label>
-    <input type="text" name="phone_number" required>
-
-   
-
-    <button type="submit"><a href="{{ url_for('successfull_order')}}">Buy Now</a></button>
-
-
-    
-<p class="copyright">
-      <p>Powered by <strong>CoopLink hub</strong></p>
-      &copy; 2026 BEILO. All rights reserved.
-    </p>
-
-</form>
 
 </body>
 

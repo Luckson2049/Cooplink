@@ -11,7 +11,7 @@
 
 <!-- Right Sign-Up Panel -->
 <div class="login-right">
-  <form action="{{ url_for('sign_up') }}" method="POST" class="login-form">
+  <form action="{{ url_for('auth.sign_up') }}" method="POST" class="login-form">
     <h2>Create Account</h2>
 
      {% with message = get_flashed_messages() %}

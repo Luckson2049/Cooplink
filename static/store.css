@@ -571,12 +571,12 @@ body {
 .logout {
     /* 1. CRUCIAL FIXES: Stops parent Flexbox or Grid containers from stretching the link */
     align-self: flex-start;
-    justify-self: start;
     display: inline-block;
-    width: fit-content; /* Forces the width to exactly match the text length */
+    width: 100%; /* Forces the width to exactly match the text length */
 
     /* Your original styles */
     background-color: red;
+    text-align: center;
     color: white;
     padding: 8px 16px;
     border-radius: var(--radius-element);

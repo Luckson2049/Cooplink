@@ -20,7 +20,7 @@
     <section class="form-section">
         <h2>Add / Update Product</h2>
 
-        <form action="{{ url_for('inventory') }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ url_for('store_dash.inventory') }}" method="POST" enctype="multipart/form-data">
 
             <div class="form-group">
                 <label>Product Name</label>
@@ -106,7 +106,7 @@
 
                     <td>
                         
-                        <form action='{{ url_for("delete", id=product.id) }}' method="POST" style="display:inline;">
+                        <form action='{{ url_for("store_dash.delete", id=product.id) }}' method="POST" style="display:inline;">
                             <button type="submit" class="btn-primary">Delete</button>
                         </form>
                     </td>
@@ -116,7 +116,7 @@
 
         </table>
         <div >
-        <button onclick="window.location.href=`{{ url_for('store_site') }}`" class="btn-primary">
+        <button onclick="window.location.href=`{{ url_for('store_features.catalog') }}`" class="btn-primary">
     Finish
 </button>
 
