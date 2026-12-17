@@ -5,6 +5,7 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 import uuid
 from decimal import Decimal
+from urllib.parse import quote
 
 
 from itertools import product
@@ -98,6 +99,28 @@ def successfull_order(id):
            #---------INSERTING THE ORDER-----------
            cursor.execute("""INSERT INTO orders (product_name, phone_number, quantity, size, order_number, price, total) VALUES (%s, %s, %s, %s, %s, %s, %s) """, (product_name,phone, quantity, size, order_number, price, total_price))
            db.commit()
+
+           #------------ WHATSAPP BUTTON ------------
+           #------------ SHOP OWNER'S NUMBER -----------
+           shop_phone = "0779466864"
+
+           #------------ PREPARING WHATSAPP MESSAGE ------------
+           message = f"""
+order number: {order_number}
+product: {product_name}
+price: K{price}
+quantity: {quantity}
+total: k{total_price}
+size: {size}
+customer phone: {phone}"""
+
+           #-------------GENERATE THE WHATSAPP URL ---------
+           whatsapp_url = (
+                f"https://wa.me/{shop_phone}?text={quote(message)}"
+           )
+
+           return redirect(whatsapp_url)
+
            cursor.close()
            db.close()
 
