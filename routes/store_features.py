@@ -102,7 +102,7 @@ def successfull_order(id):
 
            #------------ WHATSAPP BUTTON ------------
            #------------ SHOP OWNER'S NUMBER -----------
-           shop_phone = "0779466864"
+           shop_phone = "+260779466864"
 
            #------------ PREPARING WHATSAPP MESSAGE ------------
            message = f"""
