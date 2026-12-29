@@ -37,15 +37,10 @@
         <p class="menu-label">Administrative Dashboards</p>
         <a href="overview.html" class="menu-item active"> Overview Hub</a>
         <a href="{{ url_for('store_features.user_management') }}" class="menu-item"> User Management</a>
-        <a href="{{ url_for('store_features.access') }}" class="menu-item"> Access Control</a>
-        <a href="{{ url_for('store_features.resources') }}" class="menu-item"> Resource Management</a>
-
+      
         <p class="menu-label">Boutique Operations</p>
         <a href="{{ url_for('store_dash.inventory') }}" class="menu-item"> Inventory & Stock</a>
         <a href="{{ url_for('store_features.order_management') }}" class="menu-item"> Order Management</a>
-        <a href="{{ url_for('store_features.sales') }}" class="menu-item"> Sales & Receipts</a>
-        <a href="{{ url_for('store_features.records') }}" class="menu-item"> Customer Records</a>
-        <a href="{{ url_for('store_features.reports') }}" class="menu-item"> Basic Reports</a>
         <!-- Store Catalog Button -->
       <div class="store-button">
         <a href="{{ url_for('store_features.catalog') }}" class="store-btn-link">Catalog</a>
