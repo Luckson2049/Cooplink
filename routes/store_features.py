@@ -38,34 +38,7 @@ def catalog():
 def user_management():
     return render_template("shop/store/templates/features/users.html")
 
-@store_features.route("/access control")
-def access():
-    return render_template("shop/store/templates/features/acess.html")
 
-@store_features.route("/resources")
-def resources():
-    return render_template("shop/store/templates/features/resources.html")
-
-@store_features.route("/orders")
-def order_management():
-    return render_template("shop/store/templates/features/order_management.html")
-
-@store_features.route("/sales")
-def sales():
-    return render_template("shop/store/templates/features/sales.html")
-
-@store_features.route("/records")
-def records():
-    return render_template("shop/store/templates/features/records.html")
-
-@store_features.route("/reports")
-def reports():
-    return render_template("shop/store/templates/features/reports.html")
-
-@store_features.route("/reports")
-def add_user():
-    return render_template("shop/store/templates/features/reports.html")
-#------------------ END STORE FEATURES -----------------------
 
 #------------------ BUYING REQUEST -----------------------
 @store_features.route("/successfull_order/<int:id>", methods=["POST"])
@@ -89,9 +62,6 @@ def successfull_order(id):
            #-----------------------------------------------------
            size = request.form["size"]
            order_number = "ORD-" + uuid.uuid4().hex[:4].upper()
-           
-
-           
            
            #-------GETTING ACTUAL PRODUCT----------
            product_name = product["name"]

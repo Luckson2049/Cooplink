@@ -49,7 +49,7 @@ def sign_up():
             """, (username, email, hashed_password, system))
             db.commit()
             flash("Account created successfully! Please log in.")
-            return redirect(url_for('log_in'))
+            return redirect(url_for('auth.log_in'))
         except sqlite3.IntegrityError:
             flash("Email already registered")
             return redirect(url_for('sign_up'))

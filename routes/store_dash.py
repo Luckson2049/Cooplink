@@ -137,6 +137,8 @@ def buy_product(id):
     
     return render_template("shop/store/templates/features/request_buy.html", product=product)
 #------------------ END SAVING ORDER --------------------
+
+
 #----------------- IMAGE UPLOAD -----------------
 #----------------- IMAGE UPLOAD / PRODUCT MANAGEMENT -----------------
 @store_dash.route("/inventory", methods=["GET", "POST"])

@@ -63,6 +63,7 @@ from routes.session import sessions
 from routes.store_dash import store_dash
 from routes.store_features import store_features
 from routes.database import database
+from routes.order_management import manage_order
 
 
 cooplink.register_blueprint(auth)
@@ -71,6 +72,7 @@ cooplink.register_blueprint(cooplink_dash)
 cooplink.register_blueprint(store_dash)
 cooplink.register_blueprint(sessions)
 cooplink.register_blueprint(database)
+cooplink.register_blueprint(manage_order)
 
 
 
