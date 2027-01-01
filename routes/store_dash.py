@@ -29,9 +29,10 @@ def dashboard_store():
     cursor=db.cursor()
     
     cursor.execute( """  SELECT 
-    orders.id,
-    beilo_products.name,
-    orders.phone_number,
+    orders.order_number,
+    beilo_products.name AS product_name,
+    orders.phone_number AS phone,
+    orders.total AS total,
     orders.quantity,
     orders.created_at
     FROM orders
@@ -91,6 +92,10 @@ def dashboard_store():
 #------------------ END COMPLETED ORDERS -----------------
 
 
+
+#------------------ ORDER STATUS UPDATE -----------------
+
+
     if request.method == "POST":
         order_id = request.form.get("order_id")
         if order_id:
@@ -101,6 +106,13 @@ def dashboard_store():
         """,(order_id,))
             db.commit()
 
+#------------------ END ORDER STATUS UPDATE -----------------
+
+#------------------ LIVE ORDER TRACKING ---------------------
+
+
+
+#------------------ END-LIVE-ORDER-TRACKING ------------------
 
     return render_template("store.html", orders=orders,todays_orders=todays_orders,pending_orders=pending_orders,completed_orders=completed_orders,pending_count=pending_count)
 

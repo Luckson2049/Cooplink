@@ -64,9 +64,8 @@
         <div class="alert-banner warning">
           <span class="alert-icon"></span>
           <div class="alert-text">
-            <strong>Low Stock Alert:</strong> 4 premium catalog items are dropping below minimum thresholds.
+            <p>System Alert: Pending orders require immediate attention.</p>
           </div>
-          <button class="btn btn-sm btn-warn">Review Inventory</button>
         </div>
 
         <!-- Metric KPI Cards (Sales Recording & Overview) -->
@@ -93,26 +92,37 @@
           
           <!-- Column A: Order Management & Tracking -->
           <div class="panel">
-            {% for order in orders %}
+            
             <div class="panel-header">
               <h3>Live Order Tracking</h3>
-              <a href="#" class="panel-link">View All Orders</a>
+              <a href="#" class="panel-link1">View All Orders &rarr;</a>
             </div>
             <div class="scroll-container">
               <div class="order-list">
+
+                {% for order in orders %}
                 <!-- Order Entry -->
                 <div class="order-row">
                   <div class="order-meta">
-                    <span class="order-id">{{ order.id }}</span>
-                    <span class="order-customer">Elena Rostova</span>
+                    <span class="order-id">{{ order.order_number }}</span>
+                    <span class="order-customer">{{ order.phone}}</span>
                   </div>
-                  <div class="order-product-preview">{{ order.name }}</div>
-                  <div class="status-pill status-processing">{{ order.status  }}</div>
+                  <div class="order-product-preview">{{ order.product_name }}</div>
+                 <div class="dropdown-wrapper">
+<!-- Update Status -->
+      <label for="status">Select Action</label>
+      <select name="status" id="status" required>
+        <option value="">-- Choose a status --</option>
+        <option value="Processing">Confirm Order</option>
+        <option value="In Shipped Transit">Cancelle Order</option>
+      </select>
                 </div>
-                {% endfor %}
+              
               </div>
             </div>
-            
+             {% endfor %}
+
+
             <div class="panel1">
               <!-- Panel Header Configuration -->
                <div class="panel-header1">

@@ -21,10 +21,7 @@
       <nav class="sidebar-menu">
         <p class="menu-label">System Focal Point</p>
         <a href="#" class="menu-item active">Order Management</a>
-        <p class="menu-label">Linked Modules</p>
-        <a href="#" class="menu-item sibling">Stock Levels</a>
-        <a href="#" class="menu-item sibling">Product Catalog</a>
-        <a href="#" class="menu-item sibling">Customer Profiles</a>
+        <a href="{{ url_for('store_features.catalog') }}" class="menu-item active">Catalog</a>
       </nav>
     </aside>
 
@@ -60,8 +57,8 @@
             <div class="card-value color-transit">{{ transit_count }}</div>
           </div>
           <div class="metric-card border-flagged">
-            <span class="card-label">Flagged/Hold</span>
-            <div class="card-value color-flagged">{{ flagged_count }}</div>
+            <span class="card-label">Cancelled</span>
+            <div class="card-value color-flagged">{{ cancelled_count }}</div>
           </div>
         </section>
 
@@ -123,8 +120,22 @@
         <option value="">-- Choose a status --</option>
         <option value="Processing">Mark as Processing</option>
         <option value="In Shipped Transit">Mark as In Transit</option>
-        <option value="Completed">Mark as Completed</option>
+        <option value="Completed">Mark as Ready for Collection</option>
       </select>
+
+
+      <!-- Update Payment Status -->
+       <form method="POST" action="order_management.">
+      <label for="status">Select Payment Status</label>
+      <select name="status" id="status" required>
+        <option value="">-- Choose a status --</option>
+        <option value="Pending">pending</option>
+        <option value="Paid">paid</option>
+        <option value="Failed">failed</option>
+        <option value="Refunded">refunded</option>
+      
+      </select>
+      </form>
                     </div>
                 </tr>
                 {% endfor %}

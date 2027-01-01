@@ -3,7 +3,6 @@ from werkzeug.utils import secure_filename
 import os
 import psycopg2
 from psycopg2.extras import RealDictCursor
-import uuid
 from decimal import Decimal
 from urllib.parse import quote
 
@@ -95,22 +94,22 @@ SELECT COUNT(*) as count
     )
     transit_count = cursor.fetchone()['count']
 
-#------------------ DISPLAYING-FLAGGED/HOLD-ORDERS -----------------
+#------------------ DISPLAYING-FCANCELLED-ORDERS -----------------
     cursor.execute( """ 
     SELECT * FROM orders
-    WHERE status = 'flagged'
+    WHERE status = 'cancelled'
     """,)
-    flagged_orders = cursor.fetchall()
+    cancelled_orders = cursor.fetchall()
 
-    #------------------- COUNTING-FLAGGED/HOLD-ORDERS ---------------
+    #------------------- COUNTING-CANCELLED-ORDERS ---------------
     cursor.execute(
         """
 SELECT COUNT(*) as count
  FROM orders 
- WHERE status = 'flagged' 
+ WHERE status = 'cancelled' 
 """,
     )
-    flagged_count = cursor.fetchone()['count']
+    cancelled_count = cursor.fetchone()['count']
 
 
 #------------------ END ORDERS -----------------
@@ -123,8 +122,8 @@ SELECT COUNT(*) as count
                             completed_count=completed_count, 
                             transit_orders=transit_orders, 
                             transit_count=transit_count, 
-                            flagged_orders=flagged_orders,
-                            flagged_count=flagged_count)
+                            cancelled_orders=cancelled_orders,
+                            cancelled_count=cancelled_count)
 
 
 #----------------- END ORDER CONTROL ---------------
